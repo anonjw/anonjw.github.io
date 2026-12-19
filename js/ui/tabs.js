@@ -1,23 +1,24 @@
 /**
  * Onglets, état partageable dans l'adresse de la page (hash) et barre d'outils (copier le lien, export).
  * Adresse type : #t=evolution&r=world,af&d=pub&m=lin&p=1  (t onglet, r régions, d données, m échelle, p intensité,
- * s=0 sans lissage, b=1 fourchette, y année des dons, x échelle r/exjw). Les anciens liens #methode et #sources ouvrent l'onglet Sources.
- * Dépendances : ui/main-chart.js, ui/section-*.js, ui/export.js, i18n/core.js, data/catalog.js, ui/widgets.js.
+ * s=0 sans lissage, b=1 fourchette, y année des dons, x échelle r/exjw, i donnée de l'onglet Modèle vs réalité). Les anciens liens #methode et #sources ouvrent l'onglet Sources.
+ * Dépendances : ui/main-chart.js, ui/section-*.js (dont section-check.js), ui/export.js, i18n/core.js, data/catalog.js, ui/widgets.js.
  */
 
-const TABS = [['evolution', 'tabEvo'], ['congregations', 'tabCg'], ['reddit', 'tabRx'], ['dons', 'tabDn'], ['sources', 'tabSrc'], ['export', 'tabExp']];
+const TABS = [['evolution', 'tabEvo'], ['check', 'tabCk'], ['congregations', 'tabCg'], ['reddit', 'tabRx'], ['dons', 'tabDn'], ['sources', 'tabSrc'], ['export', 'tabExp']];
 
 // Reconstruction du contenu d'un onglet à son affichage (les graphiques masqués ne sont pas construits).
 const TAB_BUILD = {
   evolution: () => build(),
+  check: () => buildCk(),
   congregations: () => buildCg(),
   reddit: () => buildRx(),
   dons: () => buildDn(),
   sources: () => {},
   export: () => buildExport()
 };
-const TAB_CANVAS = { evolution: 'c', congregations: 'cgc', reddit: 'rxc', dons: 'dnc' };
-const TAB_ALIAS = { methode: 'sources', sources: 'sources', evolution: 'evolution', congregations: 'congregations', reddit: 'reddit', dons: 'dons', export: 'export' };
+const TAB_CANVAS = { evolution: 'c', check: 'ckc', congregations: 'cgc', reddit: 'rxc', dons: 'dnc' };
+const TAB_ALIAS = { methode: 'sources', sources: 'sources', evolution: 'evolution', check: 'check', congregations: 'congregations', reddit: 'reddit', dons: 'dons', export: 'export' };
 
 let tab = 'evolution';
 let urlSync = false;  // l'adresse n'est modifiée qu'après le premier affichage
@@ -32,7 +33,18 @@ function mkTabs() {
     b.setAttribute('aria-selected', id === tab);
     b.setAttribute('aria-controls', 'tab-' + id);
     b.textContent = tr(key);
+    b.tabIndex = id === tab ? 0 : -1;
     b.onclick = () => showTab(id);
+    // Flèches gauche / droite, début et fin : navigation clavier entre onglets.
+    b.onkeydown = e => {
+      const i = TABS.findIndex(x => x[0] === id);
+      const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+      if (j === undefined)
+        return;
+      e.preventDefault();
+      showTab(TABS[(j + TABS.length) % TABS.length][0]);
+      $('tabbtn-' + tab).focus();
+    };
     nav.appendChild(b);
   });
   // Garde l'onglet courant visible quand la barre défile (mobile).
@@ -66,6 +78,8 @@ function writeHash() {
   }
   if (tab === 'dons')
     p.push('y=' + dnY, 'p=' + PRES);
+  if (tab === 'check')
+    p.push('i=' + ckI, 'p=' + PRES);
   if (tab === 'reddit' && rxMode !== 'lin')
     p.push('x=' + rxMode);
   try {
@@ -110,6 +124,8 @@ function readHash() {
     dnY = +q.y;
   if (['lin', 'lg'].includes(q.x))
     rxMode = q.x;
+  if (CK.some(c => c.id === q.i))
+    ckI = q.i;
 }
 
 // Copie l'adresse de la vue courante.

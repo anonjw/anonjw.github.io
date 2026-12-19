@@ -1,6 +1,6 @@
 /**
  * Section « Croissance du subreddit r/exjw » : jalons relevés, interpolation géométrique, valeurs de fin d'année.
- * Dépendances : lib/utils.js, data/reddit.js, i18n/core.js, ui/format.js, ui/theme.js, ui/widgets.js.
+ * Dépendances : lib/utils.js, data/reddit.js, data/actuals.js, i18n/core.js, ui/format.js, ui/theme.js, ui/widgets.js.
  */
 
 // Libellé du jalon i dans la langue courante.
@@ -131,7 +131,7 @@ function buildRx() {
   });
   const th = tr('rxTh');
   $('rxsum').innerHTML = `<div class="cap" style="margin-top:0">${tr('rxMile')}</div>` + RXA.map((a, i) => `<div class="sm"><span>${rxl(i)}</span><span>${n0(a.v)}</span></div>`).join('') +
-    `<p class="hint">${tr('rxRatio').replace('{x}', dc((130000 / 9205326 * 1000).toFixed(0))).replace('{y}', dc((130000 / 9205326 * 100).toFixed(1)))}</p>`;
+    `<p class="hint">${tr('rxRatio').replace('{x}', dc((130000 / (ACT[2026].avg * 1000) * 1000).toFixed(0))).replace('{y}', dc((130000 / (ACT[2026].avg * 1000) * 100).toFixed(1)))}</p>`;
   $('rxtab').innerHTML = '<table><tr>' + th.map(h => `<th>${h}</th>`).join('') + '</tr>' + Y.map((s, i) => {
     const d = i ? (s.v / Y[i - 1].v - 1) * 100 : null;
     return `<tr><td>${s.y}${s.y === 2026 ? ' *' : ''}</td><td>${n0(Math.round(s.v / 100) * 100)}</td><td>${i ? (s.v - Y[i - 1].v > 0 ? '+' : s.v - Y[i - 1].v < 0 ? '−' : '') + n0(Math.abs(Math.round((s.v - Y[i - 1].v) / 100) * 100)) : '—'}</td><td>${i ? sgn(d) : '—'}</td><td>${tr(s.b)}</td></tr>`;

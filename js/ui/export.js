@@ -2,12 +2,12 @@
  * Export des données en CSV et JSON : vue en cours (onglet affiché) ou totalité des données présentées.
  *
  * Format tabulaire commun (CSV) : dataset, region_id, region, indicator_id, indicator, unit, year, value, status, low, high, smoothed.
- *   status  official | derived | estimate | observed | interpolated | projection  (voir l'onglet Export)
+ *   status  official | provisional | derived | estimate | observed | interpolated | projection  (voir l'onglet Export)
  *   low / high  fourchette (± 1 point de croissance annuelle) des années projetées
  * Les identifiants et unités sont stables (anglais) ; region et indicator suivent la langue de la page.
  *
  * Dépendances : lib/utils.js, model/*, data/catalog.js, i18n/core.js, ui/main-chart.js (pts, onR, onM, mode, smooth),
- *               ui/section-*.js (cgSeries, RXA, rxYears, dnD, dnY).
+ *               ui/section-*.js (cgSeries, RXA, rxYears, dnD, dnY), model/check.js (CK, ckReal), data/actuals.js.
  */
 
 const EXPORT_COLUMNS = ['dataset', 'region_id', 'region', 'indicator_id', 'indicator', 'unit', 'year', 'value', 'status', 'low', 'high', 'smoothed'];
@@ -24,6 +24,7 @@ const EXPORT_STATUSES = {
   estimate: 'estimate, or regional split produced by the model',
   observed: 'dated public reading',
   interpolated: 'interpolation between readings',
+  provisional: 'figure announced for the latest service year, detailed report not yet published',
   projection: 'model projection, 2026-2050'
 };
 
@@ -108,6 +109,30 @@ function dnRows() {
   return rows;
 }
 
+// Onglet Modèle vs réalité : valeur réelle (officielle ≤ 2025, provisoire après) et valeur du modèle (centrale, bas, haut), en unités naturelles.
+function ckRows() {
+  const rows = [];
+  const base = { dataset: 'model_vs_reality', region_id: 'world', region: nm(REG[0]), smoothed: '' };
+  CK.forEach(c => {
+    const unit = c.id === 'avg' ? 'people_monthly_average' : c.id === 'bap' ? 'people_per_year' : c.id === 'stu' ? 'studies_monthly_average' : 'people';
+    const real = [];
+    for (let t = 2019; t <= 2025; t++)
+      real.push([t, 'official']);
+    ACT_YEARS.forEach(t => real.push([t, ACT[t].prov ? 'provisional' : 'official']));
+    real.forEach(([t, status]) => rows.push({
+      ...base, indicator_id: c.id + '_actual', indicator: ckName(c.id) + ' · ' + tr('ckReal'), unit, year: t,
+      value: Math.round(ckReal(c, t) * 1000), status, low: '', high: ''
+    }));
+    for (let t = 2026; t <= 2030; t++)
+      rows.push({
+        ...base, indicator_id: c.id + '_model', indicator: ckName(c.id) + ' · ' + tr('ckModel'), unit, year: t,
+        value: Math.round(c.model(t, 0)) * 1000, status: 'projection',
+        low: Math.round(Math.min(c.model(t, -.01), c.model(t, .01))) * 1000, high: Math.round(Math.max(c.model(t, -.01), c.model(t, .01))) * 1000
+      });
+  });
+  return rows;
+}
+
 // Toutes les données présentées sur le site (évolution sans lissage, dans le scénario courant).
 let allRowsCache = { key: '', rows: null };
 function allRows() {
@@ -115,7 +140,7 @@ function allRows() {
   if (allRowsCache.key !== key) {
     const pairs = [];
     REG.forEach(r => MET.forEach(m => pairs.push({ r, m })));
-    allRowsCache = { key, rows: [...evoRows(pairs, false), ...cgRows(), ...rxRows(), ...dnRows()] };
+    allRowsCache = { key, rows: [...evoRows(pairs, false), ...ckRows(), ...cgRows(), ...rxRows(), ...dnRows()] };
   }
   return allRowsCache.rows;
 }
@@ -127,6 +152,8 @@ function viewRows() {
     REG.filter(r => onR.has(r.id)).forEach(r => MET.filter(m => onM.has(m.id)).forEach(m => pairs.push({ r, m })));
     return evoRows(pairs, smooth);
   }
+  if (tab === 'check')
+    return ckRows();
   if (tab === 'congregations')
     return cgRows();
   if (tab === 'reddit')
@@ -166,7 +193,7 @@ function toJson(rows, scope) {
     scope: scope === 'all' ? 'all data' : 'current view: ' + tab,
     parameters: {
       projection_intensity: PRES,
-      note: 'Projection range (low/high) = +/- 1 point of annual growth; 2026-2050 values are model projections, not official figures.'
+      note: 'Projection range (low/high) = +/- 1 point of annual growth; 2026-2050 values in the evolution dataset are model projections, not official figures; published 2026 figures are in the model_vs_reality dataset (status provisional until the detailed report appears).'
     },
     columns: EXPORT_COLUMNS,
     statuses: EXPORT_STATUSES
@@ -213,7 +240,7 @@ function buildExport() {
   const count = ds => rows.filter(r => r.dataset === ds).length;
   const lab = [tr('l0'), tr('l1'), tr('l2'), tr('l3'), tr('l4')][PRES === 0 ? 0 : PRES < .75 ? 1 : PRES < 1.25 ? 2 : PRES < 1.75 ? 3 : 4];
   $('expIntro').innerHTML = tr('expIntro').replace('{s}', lab);
-  $('expInfo').innerHTML = [['expDsEvo', 'evolution'], ['expDsCg', 'congregations'], ['expDsRx', 'reddit'], ['expDsDn', 'donations']]
+  $('expInfo').innerHTML = [['expDsEvo', 'evolution'], ['expDsCk', 'model_vs_reality'], ['expDsCg', 'congregations'], ['expDsRx', 'reddit'], ['expDsDn', 'donations']]
     .map(([k, ds]) => `<div class="sm"><span>${tr(k)}</span><span>${tr('expRows').replace('{n}', n0(count(ds)))}</span></div>`).join('') +
     `<div class="sm"><span><b>Total</b></span><span><b>${tr('expRows').replace('{n}', n0(rows.length))}</b></span></div>`;
   writeHash();

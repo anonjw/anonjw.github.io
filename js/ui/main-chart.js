@@ -2,7 +2,7 @@
  * Graphique principal : vues rapides, sélection de régions et de données, échelle, fourchette, intensité du modèle, chiffres clés.
  *   onR / onM   régions et données sélectionnées ; mode  échelle (lin, log, idx) ; smooth  lissage des flux
  *   build()     (re)construit le graphique et le résumé ; paint()  met à jour l'état des boutons
- * Dépendances : lib/utils.js, model/*, data/catalog.js, data/events.js, i18n/core.js, ui/format.js, ui/theme.js.
+ * Dépendances : lib/utils.js, model/*, data/actuals.js, data/catalog.js, data/events.js, i18n/core.js, ui/format.js, ui/theme.js.
  */
 
 const onR = new Set(['world']);
@@ -42,7 +42,7 @@ const evP = {
     // Étiquettes de fin de courbe : espacées d'au moins 13 px, et ramenées dans la zone du graphique si elles débordent.
     const Lb = [];
     c.data.datasets.forEach((d, i) => {
-      if (d._band)
+      if (d._band || d._real)
         return;
       const m = c.getDatasetMeta(i).data;
       const p = m[m.length - 1];
@@ -140,6 +140,19 @@ function build() {
       segment: { borderDash: c => c.p0.parsed.x >= (x.m.id === 'hrs' || x.m.id === 'hpb' ? 2023 : 2025) ? [7, 4] : undefined },
       _sh: x.sh
     });
+    // Valeurs réelles publiées après 2025 (monde ; non lissées, donc le point peut s'écarter de la courbe lissée).
+    if (x.r.id === 'world' && ['bap', 'stu', 'mem'].includes(x.m.id))
+      ds.push({
+        label: x.n + ' · ' + tr('ckReal'),
+        data: ACT_YEARS.map(y => ({ x: y, y: +(ACT[y][x.m.id] * b).toFixed(3) })).filter(p => !lg || p.y > 0),
+        showLine: false,
+        borderColor: x.c,
+        backgroundColor: x.c,
+        pointStyle: 'rectRot',
+        pointRadius: 6,
+        pointHoverRadius: 8,
+        _real: 1
+      });
     if (bands)
       [-.01, .01].forEach((d, j) => ds.push({
         label: x.n + (j ? ' (+)' : ' (−)'),
@@ -165,7 +178,8 @@ function build() {
     };
   // Légende : trait plein = observé, pointillé = projection ; les heures sont estimées dès 2024.
   const hasEst = cur.some(x => x.m.id === 'hrs' || x.m.id === 'hpb');
-  $('leg').innerHTML = `<span><i class="lg solid"></i>${tr('legOfficial')}</span><span><i class="lg dash"></i>${tr('legProj')}</span>` + (hasEst ? `<span>${tr('legEst')}</span>` : '');
+  const hasReal = ds.some(d => d._real);
+  $('leg').innerHTML = `<span><i class="lg solid"></i>${tr('legOfficial')}</span><span><i class="lg dash"></i>${tr('legProj')}</span>` + (hasReal ? `<span>◆ ${tr('legReal')}</span>` : '') + (hasEst ? `<span>${tr('legEst')}</span>` : '');
   if (ch)
     ch.destroy();
   ch = new Chart($('c'), {
@@ -286,14 +300,17 @@ function applyPreset(p) {
   build();
 }
 
-// Chiffres clés au-dessus du graphique : effectifs et baptêmes 2025 (officiels), projection 2050 du scénario courant.
+// Chiffres clés au-dessus du graphique : effectifs et baptêmes 2025 (officiels) et dernière année publiée (provisoire), projection 2050 du scénario courant.
 function buildKpis() {
   const yoy = (a, b) => tr('cgYoy').replace('{p}', sgn((a / b - 1) * 100));
   const lab = [tr('l0'), tr('l1'), tr('l2'), tr('l3'), tr('l4')][PRES === 0 ? 0 : PRES < .75 ? 1 : PRES < 1.25 ? 2 : PRES < 1.75 ? 3 : 4];
   const proj = tr('kpiProjSub').replace('{s}', lab).replace('{a}', fk(M('world', 2050, -.01, 'pub'))).replace('{b}', fk(M('world', 2050, .01, 'pub')));
+  const y = ACT_YEARS[ACT_YEARS.length - 1];
   const cards = [
     [tr('kpiPub'), fk(M('world', 2025, 0, 'pub')), yoy(M('world', 2025, 0, 'pub'), M('world', 2024, 0, 'pub'))],
     [tr('kpiBap'), n0(BAP(2025) * 1000), yoy(BAP(2025), BAP(2024))],
+    [tr('kpiAvgY').replace('{y}', y), fk(ACT[y].avg), yoy(ACT[y].avg, AVG(y - 1))],
+    [tr('kpiBapY').replace('{y}', y), n0(ACT[y].bap * 1000), yoy(ACT[y].bap, BAP(y - 1))],
     [tr('kpiProj'), fk(M('world', 2050, 0, 'pub')), proj]
   ];
   $('kpis').innerHTML = cards.map(([l, v, s]) => `<div class="kpi"><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${s}</div></div>`).join('');

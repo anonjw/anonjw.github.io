@@ -41,6 +41,13 @@ To connect with us safely, scan the QR code below or click the invitation link:
 
 ### Historique des versions
 
+**Nouveautés de la version 11 :**
+- **Données 2026 (provisoires) :** proclamateurs (moyenne mensuelle 9 153 016, +1,2 %), baptêmes (265 772, −12,8 %), études bibliques (7 271 589, −4,4 %) et assistance au Mémorial (20 541 333, −0,5 %), d'après la Mise à jour du Collège central n° 7 (13 nov. 2026). Le rapport détaillé (pic, congrégations, pionniers, pays) n'est pas encore publié : à compléter dans `js/data/actuals.js`. Nouveaux fichiers : `js/data/actuals.js`.
+- **Nouvel onglet « Modèle vs réel » :** ce que le modèle annonçait pour 2026 (calé sur 2025, jamais recalé) face au chiffre réel : courbe avec fourchette et point réel, graphique des écarts, tableau (réel, modèle, fourchette, écart, verdict). Nouveaux fichiers : `js/model/check.js`, `js/ui/section-check.js`, `js/i18n/docs.check.<langue>.js`.
+- **Graphique principal :** losanges pour les valeurs réelles 2026 (baptêmes, études, Mémorial, monde) ; 5 chiffres clés (2025, 2026 provisoire, projection 2050) ; événement 2026 ajouté.
+- **Export :** nouveau jeu `model_vs_reality` et statut `provisional`.
+- **Divers :** rapport r/exjw / proclamateurs calculé avec la moyenne 2026 ; navigation clavier entre onglets (flèches, début, fin) ; description de la page, icône et message sans JavaScript.
+
 **Nouveautés de la version 10 :**
 - **Menu « Exporter » :** un ruban déroulant regroupe l'image du graphique (PNG), la **vue en cours** (CSV ou JSON : régions, données et projections affichées, lissage inclus si activé) et **toutes les données** (CSV ou JSON).
 - **Nouvel onglet « Export » :** à côté de Sources, il télécharge la totalité des données présentées (évolution, congrégations, r/exjw, dons ≈ 15 500 lignes), avec le contenu du fichier, les colonnes et les statuts (`official`, `derived`, `estimate`, `observed`, `interpolated`, `projection`).
@@ -68,9 +75,9 @@ assets/                 simplex-qrcode.png
 js/
   vendor/chart.umd.js   Chart.js 4.4.1 (local)
   lib/                  utils.js (interpolation, accès aux séries, $)
-  data/                 series.js (séries officielles) · regions.js · events.js · reddit.js · catalog.js
-  model/                params.js · hours.js · history.js · simulation.js · donations.js
-  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js
+  data/                 series.js (séries officielles) · actuals.js (chiffres réels après 2025) · regions.js · events.js · reddit.js · catalog.js
+  model/                params.js · hours.js · history.js · simulation.js · donations.js · check.js (modèle vs réel)
+  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js · docs.check.*.js
   ui/                   theme.js · format.js · widgets.js · main-chart.js · section-*.js · export.js · tabs.js (onglets, URL)
   app.js                point d'entrée / entry point / punto de entrada
 ```
@@ -110,6 +117,13 @@ js/
 
 ### Version History
 
+**New in version 11:**
+- **2026 data (provisional):** average monthly publishers 9,153,016 (+1.2%), baptisms 265,772 (−12.8%), Bible studies 7,271,589 (−4.4%) and Memorial attendance 20,541,333 (−0.5%), from Governing Body Update no. 7 (13 Nov 2026). The detailed report (peak, congregations, pioneers, countries) is not out yet: complete it in `js/data/actuals.js`. New file: `js/data/actuals.js`.
+- **New “Model vs reality” tab:** what the model forecast for 2026 (calibrated on 2025, never recalibrated) against the real figure: curve with range and real point, gap chart, table (actual, model, range, gap, verdict). New files: `js/model/check.js`, `js/ui/section-check.js`, `js/i18n/docs.check.<language>.js`.
+- **Main chart:** diamonds for the real 2026 values (baptisms, studies, Memorial, world); 5 key figures (2025, provisional 2026, 2050 projection); 2026 event added.
+- **Export:** new `model_vs_reality` dataset and `provisional` status.
+- **Other:** r/exjw-to-publishers ratio now uses the 2026 average; keyboard navigation between tabs (arrows, Home, End); page description, icon and no-JavaScript message.
+
 **New in version 10:**
 - **“Export” menu:** a dropdown ribbon groups the chart image (PNG), the **current view** (CSV or JSON: regions, data and projections shown, smoothing included if enabled) and **all data** (CSV or JSON).
 - **New “Export” tab:** next to Sources, it downloads all the data shown (trends, congregations, r/exjw, donations, ≈ 15,500 rows), with the file contents, columns and statuses (`official`, `derived`, `estimate`, `observed`, `interpolated`, `projection`).
@@ -137,9 +151,9 @@ assets/                 simplex-qrcode.png
 js/
   vendor/chart.umd.js   Chart.js 4.4.1 (local)
   lib/                  utils.js (interpolation, accès aux séries, $)
-  data/                 series.js (séries officielles) · regions.js · events.js · reddit.js · catalog.js
-  model/                params.js · hours.js · history.js · simulation.js · donations.js
-  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js
+  data/                 series.js (séries officielles) · actuals.js (chiffres réels après 2025) · regions.js · events.js · reddit.js · catalog.js
+  model/                params.js · hours.js · history.js · simulation.js · donations.js · check.js (modèle vs réel)
+  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js · docs.check.*.js
   ui/                   theme.js · format.js · widgets.js · main-chart.js · section-*.js · export.js · tabs.js (onglets, URL)
   app.js                point d'entrée / entry point / punto de entrada
 ```
@@ -179,6 +193,13 @@ js/
 
 ### Historial de versiones
 
+**Novedades de la versión 11:**
+- **Datos de 2026 (provisionales):** promedio mensual de publicadores 9 153 016 (+1,2 %), bautismos 265 772 (−12,8 %), estudios bíblicos 7 271 589 (−4,4 %) y asistencia a la Conmemoración 20 541 333 (−0,5 %), según la Actualización n.º 7 del Cuerpo Gobernante (13 nov. 2026). El informe detallado (pico, congregaciones, precursores, países) aún no ha salido: completarlo en `js/data/actuals.js`. Archivo nuevo: `js/data/actuals.js`.
+- **Nueva pestaña «Modelo vs realidad»:** lo que el modelo preveía para 2026 (calibrado con 2025, nunca recalibrado) frente a la cifra real: curva con rango y punto real, gráfico de diferencias, tabla (real, modelo, rango, diferencia, veredicto). Archivos nuevos: `js/model/check.js`, `js/ui/section-check.js`, `js/i18n/docs.check.<idioma>.js`.
+- **Gráfico principal:** rombos para los valores reales de 2026 (bautismos, estudios, Conmemoración, mundo); 5 cifras clave (2025, 2026 provisional, proyección 2050); evento de 2026 añadido.
+- **Exportación:** nuevo conjunto `model_vs_reality` y estado `provisional`.
+- **Otros:** la relación r/exjw / publicadores usa el promedio de 2026; navegación con teclado entre pestañas (flechas, Inicio, Fin); descripción de la página, icono y aviso sin JavaScript.
+
 **Novedades de la versión 10:**
 - **Menú «Exportar»:** una cinta desplegable agrupa la imagen del gráfico (PNG), la **vista actual** (CSV o JSON: regiones, datos y proyecciones mostrados, con suavizado si está activado) y **todos los datos** (CSV o JSON).
 - **Nueva pestaña «Exportar»:** junto a Fuentes, descarga todos los datos presentados (evolución, congregaciones, r/exjw, donativos, ≈ 15 500 filas), con el contenido del archivo, las columnas y los estados (`official`, `derived`, `estimate`, `observed`, `interpolated`, `projection`).
@@ -206,9 +227,9 @@ assets/                 simplex-qrcode.png
 js/
   vendor/chart.umd.js   Chart.js 4.4.1 (local)
   lib/                  utils.js (interpolation, accès aux séries, $)
-  data/                 series.js (séries officielles) · regions.js · events.js · reddit.js · catalog.js
-  model/                params.js · hours.js · history.js · simulation.js · donations.js
-  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js
+  data/                 series.js (séries officielles) · actuals.js (chiffres réels après 2025) · regions.js · events.js · reddit.js · catalog.js
+  model/                params.js · hours.js · history.js · simulation.js · donations.js · check.js (modèle vs réel)
+  i18n/                 core.js · fr.js · en.js · es.js · docs.fr.js · docs.en.js · docs.es.js · docs.check.*.js
   ui/                   theme.js · format.js · widgets.js · main-chart.js · section-*.js · export.js · tabs.js (onglets, URL)
   app.js                point d'entrée / entry point / punto de entrada
 ```

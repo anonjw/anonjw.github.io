@@ -7,7 +7,7 @@
 
 TX.es = {
   title: 'Testigos de Jehová: publicadores, bautismos y flujos, 1914-2050',
-  intro: 'Evolución de los publicadores, los bautismos y otros indicadores de 1914 a 2025, con una proyección hasta 2050. Elige una vista rápida o personaliza el gráfico; la línea continua es lo observado y la discontinua, una proyección. <a href="#sources" style="color:inherit">Fuentes y metodología</a>.',
+  intro: 'Evolución de los publicadores, los bautismos y otros indicadores de 1914 a 2025 (con las primeras cifras de 2026), con una proyección hasta 2050. La pestaña «Modelo vs realidad» contrasta la proyección con lo que realmente ocurrió. Elige una vista rápida o personaliza el gráfico; la línea continua es lo observado y la discontinua, una proyección. <a href="#sources" style="color:inherit">Fuentes y metodología</a>.',
   cap1: '1. Regiones',
   cap2: '2. Datos',
   capScale: 'Escala del eje',
@@ -133,7 +133,7 @@ TX.es = {
   expCsvAll: 'Todos los datos (CSV)',
   expJsonAll: 'Todos los datos (JSON)',
   hExp: 'Exportar todos los datos',
-  expIntro: 'Descarga todos los datos presentados en este sitio en un solo archivo: evolución (14 regiones × 12 tipos de datos, de 1914 a 2050), congregaciones, r/exjw y donativos por región. Las proyecciones usan el escenario elegido actualmente en la pestaña Evolución («{s}»).',
+  expIntro: 'Descarga todos los datos presentados en este sitio en un solo archivo: evolución (14 regiones × 12 tipos de datos, de 1914 a 2050), modelo contra realidad, congregaciones, r/exjw y donativos por región. Las proyecciones usan el escenario elegido actualmente en la pestaña Evolución («{s}»).',
   expBtnCsv: 'Descargar todo (CSV)',
   expBtnJson: 'Descargar todo (JSON)',
   expContents: 'Contenido del archivo',
@@ -144,8 +144,29 @@ TX.es = {
   expDsDn: 'Donativos por región (2025, 2035, 2050)',
   expFormat: 'Formato, columnas y estados',
   expCols: 'El <b>CSV</b> está en UTF-8, separado por comas y con punto decimal (en Excel: Datos → Desde texto/CSV). Columnas: <code>dataset</code>, <code>region_id</code>, <code>region</code>, <code>indicator_id</code>, <code>indicator</code>, <code>unit</code>, <code>year</code>, <code>value</code>, <code>status</code>, <code>low</code>, <code>high</code>, <code>smoothed</code>. Los nombres (<code>region</code>, <code>indicator</code>) siguen el idioma de la página; los identificadores y las unidades son estables y están en inglés. <code>low</code> y <code>high</code> dan el rango (± 1 punto de crecimiento anual) de los años proyectados. El <b>JSON</b> contiene los mismos datos agrupados por serie, con metadatos. Unidades: <code>people_peak</code> = pico anual de publicadores (la cifra que se anuncia cada año, no la media mensual); <code>people_per_year</code> = personas en el año; <code>hours_per_year</code> = horas en el año.',
-  expStatus: '<b>Estados</b>: <code>official</code> = informe anual oficial; <code>derived</code> = calculado exactamente a partir de cifras oficiales; <code>estimate</code> = estimación o reparto regional del modelo; <code>observed</code> = lectura pública fechada; <code>interpolated</code> = interpolación entre lecturas; <code>projection</code> = proyección del modelo, 2026-2050. Los valores «estimate» y «projection» no son cifras oficiales.',
+  expStatus: '<b>Estados</b>: <code>official</code> = informe anual oficial; <code>provisional</code> = cifra anunciada para el último año de servicio, informe detallado aún no publicado; <code>derived</code> = calculado exactamente a partir de cifras oficiales; <code>estimate</code> = estimación o reparto regional del modelo; <code>observed</code> = lectura pública fechada; <code>interpolated</code> = interpolación entre lecturas; <code>projection</code> = proyección del modelo, 2026-2050. Los valores «estimate» y «projection» no son cifras oficiales.',
   expSrc: 'Las fuentes, los métodos y los límites se detallan en la pestaña Fuentes. Si reutilizas los datos, cita la fuente y el estado de los valores.',
+  tabCk: 'Modelo vs realidad',
+  hCk: 'Modelo contra realidad: lo que el modelo preveía para 2026',
+  ckIntro: 'El modelo se calibró con datos oficiales hasta 2025 y no se vuelve a calibrar después, así que sus valores de 2026 son previsiones reales que se pueden contrastar con las cifras publicadas. El gráfico muestra la realidad (azul), la proyección del modelo con su rango (naranja) y la cifra real publicada desde entonces (rombo rojo). La intensidad del escenario no influye en el primer año simulado (2026); influirá en los años siguientes.',
+  ckProv: '<b>Las cifras de 2026 son provisionales.</b> Proceden de la Actualización n.º 7 del Cuerpo Gobernante (13 de noviembre de 2026): publicadores y estudios bíblicos como promedio mensual, bautismos y asistencia a la Conmemoración como total anual. El informe detallado (pico de publicadores, congregaciones, precursores, países) aún no se ha publicado, por lo que habrá que confirmar estos valores cuando aparezca. Las cifras se tomaron de un análisis de terceros que cita esa actualización (el vídeo no está transcrito); sus variaciones anuales concuerdan con los totales oficiales de 2025.',
+  ckCap: 'Dato mostrado',
+  ckInd: { avg: 'Publicadores (promedio mensual)', bap: 'Bautismos', stu: 'Estudios bíblicos (promedio mensual)', mem: 'Asistencia a la Conmemoración' },
+  ckOff: 'Real oficial',
+  ckModel: 'Proyección del modelo',
+  ckReal: 'Real publicado (2026: provisional)',
+  legReal: 'Valor real publicado después de 2025 (provisional)',
+  ckTh: ['Dato', 'Real', 'Modelo', 'Rango del modelo', 'Diferencia (real − modelo)', 'Veredicto'],
+  ckV: { in: 'Dentro del rango', above: 'Por encima del modelo', below: 'Por debajo del modelo' },
+  ckNoRange: '± 3 % (sin rango)',
+  ckGapTitle: 'Diferencia entre lo real y el modelo en {y} (%)',
+  ckGapTip: 'Diferencia: {p}',
+  ckSum: 'En {y}, {k} de {n} datos están dentro del rango del modelo; diferencia absoluta media: {m} %.',
+  ckFoot: '* Cifra provisional. Rango del modelo: ± 1 punto de crecimiento anual; en bautismos y estudios el primer paso del modelo no depende de él, por lo que se usa una tolerancia de ± 3 %. Se comparan promedios: promedio = 0,983 × pico simulado (convención interna del modelo). Valores del modelo redondeados al millar.',
+  ckRead: 'Lectura (2026): los publicadores se acercan a la previsión, pero los bautismos y los estudios bíblicos quedan claramente por debajo. Una explicación plausible, aún por comprobar: el modelo supone que se mantienen las tasas de bautismo de 2025, pero 2025 fue el año con más bautismos desde 1999; el regreso hacia la tendencia anterior produce la diferencia. El modelo no se modifica para absorberla.',
+  kpiAvgY: 'Publicadores en {y} (promedio, provisional)',
+  kpiBapY: 'Bautismos en {y} (provisional)',
+  expDsCk: 'Modelo vs realidad: valores reales y del modelo',
   names: {
     world: ['Mundo', 'Mundo'],
     af: ['África', 'África'],
@@ -190,7 +211,8 @@ TX.es = {
     'Covid: se acaba el puerta a puerta, reuniones en línea; bautismos en mínimos en 2021-22',
     'Guerra en Ucrania',
     'Se acaba la declaración de horas por los publicadores (Reunión Anual de octubre de 2023)',
-    'Repunte: +2,4 % y luego +2,5 % (el mayor desde 2010)'
+    'Repunte: +2,4 % y luego +2,5 % (el mayor desde 2010)',
+    'Bautismos un 12,8 % por debajo del máximo de 2025, publicadores +1,2 % (cifras provisionales)'
   ],
   rxMilestones: [
     '30 oct. 2012 · 1 K (inicio del seguimiento de RedditMetrics)',
@@ -204,5 +226,5 @@ TX.es = {
     '≈ sep.-oct. 2026 (fecha supuesta) · 130 K, +14,7 % en un año'
   ],
   rxUnit: 'suscriptores',
-  note: 'Línea discontinua = extrapolación 2026-2050 del modelo con la intensidad elegida (no es una previsión oficial). El rango bajo / alto suma o resta un punto de crecimiento anual. Unidad: miles de publicadores, de personas por año (bautismos, defunciones, salidas) o de estudios al mes; para la Conmemoración, personas presentes en el año. Publicadores, bautismos, estudios y asistencia a la Conmemoración: series anuales oficiales para el mundo (1962-2025) e informe por país para 2025; antes de 2025, el reparto regional es un modelo (valores regionales aproximados, ± 10-15 %). Defunciones, expulsiones, abandonos y parte interna: estimaciones; los valores negativos de los abandonos indican reactivaciones netas. Europa: sin Rusia ni Bielorrusia, que el informe no detalla. Horas de predicación: totales oficiales hasta 2023 (último año publicado); desde 2024, estimadas, porque los publicadores ya no declaran sus horas; horas por bautismo = horas ÷ bautismos, en miles de horas (6,4 = 6400 horas).'
+  note: 'Línea discontinua = extrapolación 2026-2050 del modelo con la intensidad elegida (no es una previsión oficial). El rango bajo / alto suma o resta un punto de crecimiento anual. Unidad: miles de publicadores, de personas por año (bautismos, defunciones, salidas) o de estudios al mes; para la Conmemoración, personas presentes en el año. Publicadores, bautismos, estudios y asistencia a la Conmemoración: series anuales oficiales para el mundo (1962-2025) e informe por país para 2025; antes de 2025, el reparto regional es un modelo (valores regionales aproximados, ± 10-15 %). Defunciones, expulsiones, abandonos y parte interna: estimaciones; los valores negativos de los abandonos indican reactivaciones netas. Europa: sin Rusia ni Bielorrusia, que el informe no detalla. Horas de predicación: totales oficiales hasta 2023 (último año publicado); desde 2024, estimadas, porque los publicadores ya no declaran sus horas; horas por bautismo = horas ÷ bautismos, en miles de horas (6,4 = 6400 horas). Rombos: valores reales de 2026 (provisionales, mundo; sin suavizar).'
 };

@@ -7,7 +7,7 @@
 
 TX.en = {
   title: 'Jehovah’s Witnesses: publishers, baptisms and flows, 1914-2050',
-  intro: 'Trends in publishers, baptisms and other indicators from 1914 to 2025, with a projection to 2050. Pick a quick view or customise the chart; solid lines are observed, dashed lines are a projection. <a href="#sources" style="color:inherit">Sources and methodology</a>.',
+  intro: 'Trends in publishers, baptisms and other indicators from 1914 to 2025 (first 2026 figures included), with a projection to 2050. The “Model vs reality” tab checks the projection against what actually happened. Pick a quick view or customise the chart; solid lines are observed, dashed lines are a projection. <a href="#sources" style="color:inherit">Sources and methodology</a>.',
   cap1: '1. Regions',
   cap2: '2. Data',
   capScale: 'Axis scale',
@@ -133,7 +133,7 @@ TX.en = {
   expCsvAll: 'All data (CSV)',
   expJsonAll: 'All data (JSON)',
   hExp: 'Export all data',
-  expIntro: 'Download all the data shown on this site in a single file: trends (14 regions × 12 data types, from 1914 to 2050), congregations, r/exjw and donations by region. Projections use the scenario currently selected in the Trends tab (“{s}”).',
+  expIntro: 'Download all the data shown on this site in a single file: trends (14 regions × 12 data types, from 1914 to 2050), model vs reality, congregations, r/exjw and donations by region. Projections use the scenario currently selected in the Trends tab (“{s}”).',
   expBtnCsv: 'Download everything (CSV)',
   expBtnJson: 'Download everything (JSON)',
   expContents: 'File contents',
@@ -144,8 +144,29 @@ TX.en = {
   expDsDn: 'Donations by region (2025, 2035, 2050)',
   expFormat: 'Format, columns and statuses',
   expCols: 'The <b>CSV</b> is UTF-8, comma-separated, with a decimal point (in Excel: Data → From Text/CSV). Columns: <code>dataset</code>, <code>region_id</code>, <code>region</code>, <code>indicator_id</code>, <code>indicator</code>, <code>unit</code>, <code>year</code>, <code>value</code>, <code>status</code>, <code>low</code>, <code>high</code>, <code>smoothed</code>. Names (<code>region</code>, <code>indicator</code>) follow the page language; identifiers and units are stable and in English. <code>low</code> and <code>high</code> give the range (± 1 point of annual growth) for projected years. The <b>JSON</b> holds the same data grouped by series, with metadata. Units: <code>people_peak</code> = yearly peak of publishers (the headline figure announced each year, not the monthly average); <code>people_per_year</code> = people during the year; <code>hours_per_year</code> = hours during the year.',
-  expStatus: '<b>Statuses</b>: <code>official</code> = official annual report; <code>derived</code> = computed exactly from official figures; <code>estimate</code> = estimate or regional split produced by the model; <code>observed</code> = dated public reading; <code>interpolated</code> = interpolation between readings; <code>projection</code> = model projection, 2026-2050. “estimate” and “projection” values are not official figures.',
+  expStatus: '<b>Statuses</b>: <code>official</code> = official annual report; <code>provisional</code> = figure announced for the latest service year, detailed report not yet published; <code>derived</code> = computed exactly from official figures; <code>estimate</code> = estimate or regional split produced by the model; <code>observed</code> = dated public reading; <code>interpolated</code> = interpolation between readings; <code>projection</code> = model projection, 2026-2050. “estimate” and “projection” values are not official figures.',
   expSrc: 'Sources, methods and limits are detailed in the Sources tab. If you reuse the data, cite the source and the status of the values.',
+  tabCk: 'Model vs reality',
+  hCk: 'Model vs reality: what the model forecast for 2026',
+  ckIntro: 'The model was calibrated on official data up to 2025 and is never recalibrated afterwards, so its 2026 values are genuine forecasts that can be checked against published figures. The chart shows reality (blue), the model projection with its range (orange) and the real figure published since (red diamond). The scenario intensity does not affect the first simulated year (2026); it will matter for later years.',
+  ckProv: '<b>2026 figures are provisional.</b> They come from Governing Body Update no. 7 (13 November 2026): publishers and Bible studies as monthly averages, baptisms and Memorial attendance as annual totals. The detailed report (peak publishers, congregations, pioneers, countries) is not published yet, so these values need confirming when it appears. The figures were read from a third-party analysis that cites that update (the video itself is not transcribed); their yearly changes agree with the official 2025 totals.',
+  ckCap: 'Data shown',
+  ckInd: { avg: 'Publishers (monthly average)', bap: 'Baptisms', stu: 'Bible studies (monthly average)', mem: 'Memorial attendance' },
+  ckOff: 'Official actual',
+  ckModel: 'Model projection',
+  ckReal: 'Published actual (2026: provisional)',
+  legReal: 'Actual value published after 2025 (provisional)',
+  ckTh: ['Data', 'Actual', 'Model', 'Model range', 'Gap (actual − model)', 'Verdict'],
+  ckV: { in: 'Within range', above: 'Above model', below: 'Below model' },
+  ckNoRange: '± 3% (no range)',
+  ckGapTitle: 'Gap between actual and model in {y} (%)',
+  ckGapTip: 'Gap: {p}',
+  ckSum: 'In {y}, {k} of {n} data points fall within the model range; mean absolute gap: {m}%.',
+  ckFoot: '* Provisional figure. Model range: ± 1 point of annual growth; for baptisms and studies the first model step does not depend on it, so a ± 3% tolerance is used. Averages are compared: average = 0.983 × simulated peak (the model’s internal convention). Model values rounded to the nearest thousand.',
+  ckRead: 'Reading (2026): publishers are close to the forecast, but baptisms and Bible studies came in clearly lower. A plausible explanation, still to be tested: the model assumes the 2025 baptism rates persist, yet 2025 was the highest baptism year since 1999; a return towards the earlier trend produces the gap. The model is not changed to absorb it.',
+  kpiAvgY: 'Publishers in {y} (average, provisional)',
+  kpiBapY: 'Baptisms in {y} (provisional)',
+  expDsCk: 'Model vs reality: actual and model values',
   names: {
     world: ['World', 'World'],
     af: ['Africa', 'Africa'],
@@ -190,7 +211,8 @@ TX.en = {
     'Covid: door-to-door stops, online meetings; baptisms at a low in 2021-22',
     'War in Ukraine',
     'Publishers stop reporting hours (October 2023 Annual Meeting)',
-    'Rebound: +2.4% then +2.5% (strongest since 2010)'
+    'Rebound: +2.4% then +2.5% (strongest since 2010)',
+    'Baptisms down 12.8% from the 2025 high, publishers +1.2% (provisional figures)'
   ],
   rxMilestones: [
     'Oct 30, 2012 · 1K (RedditMetrics starts tracking)',
@@ -204,5 +226,5 @@ TX.en = {
     '≈ Sep-Oct 2026 (assumed date) · 130K, +14.7% a year'
   ],
   rxUnit: 'subscribers',
-  note: 'Dashed = 2026-2050 extrapolation from the model at the chosen intensity (not an official forecast). The low / high range adds or removes one point of annual growth. Unit: thousands of publishers, of people per year (baptisms, deaths, exits) or of studies per month; for the Memorial, of people present in the year. Publishers, baptisms, studies and Memorial attendance: official annual series for the world (1962-2025) and the per-country report for 2025; before 2025 the regional split is modelled (regional values approximate, ± 10-15%). Deaths, disfellowshippings, voluntary exits and the internal share are estimates; negative values for voluntary exits indicate net reactivations. Europe excludes Russia and Belarus, which the report does not itemise. Preaching hours: official totals up to 2023 (the last year published); 2024 onwards estimated, because publishers no longer report their hours; hours per baptism = hours ÷ baptisms, shown in thousands of hours (6.4 = 6,400 hours).'
+  note: 'Dashed = 2026-2050 extrapolation from the model at the chosen intensity (not an official forecast). The low / high range adds or removes one point of annual growth. Unit: thousands of publishers, of people per year (baptisms, deaths, exits) or of studies per month; for the Memorial, of people present in the year. Publishers, baptisms, studies and Memorial attendance: official annual series for the world (1962-2025) and the per-country report for 2025; before 2025 the regional split is modelled (regional values approximate, ± 10-15%). Deaths, disfellowshippings, voluntary exits and the internal share are estimates; negative values for voluntary exits indicate net reactivations. Europe excludes Russia and Belarus, which the report does not itemise. Preaching hours: official totals up to 2023 (the last year published); 2024 onwards estimated, because publishers no longer report their hours; hours per baptism = hours ÷ baptisms, shown in thousands of hours (6.4 = 6,400 hours). Diamonds: actual 2026 values (provisional, world; not smoothed).'
 };

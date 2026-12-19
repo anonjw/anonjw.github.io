@@ -7,7 +7,7 @@
 
 TX.fr = {
   title: 'Témoins de Jéhovah : proclamateurs, baptêmes et flux, 1914-2050',
-  intro: 'Évolution des proclamateurs, des baptêmes et d’autres indicateurs de 1914 à 2025, avec une projection jusqu’en 2050. Choisissez une vue rapide ou personnalisez le graphique ; le trait plein est observé, le pointillé est une projection. <a href="#sources" style="color:inherit">Sources et méthodologie</a>.',
+  intro: 'Évolution des proclamateurs, des baptêmes et d’autres indicateurs de 1914 à 2025 (premiers chiffres 2026 inclus), avec une projection jusqu’en 2050. L’onglet « Modèle vs réel » confronte la projection à ce qui s’est réellement passé. Choisissez une vue rapide ou personnalisez le graphique ; le trait plein est observé, le pointillé est une projection. <a href="#sources" style="color:inherit">Sources et méthodologie</a>.',
   cap1: '1. Régions',
   cap2: '2. Données',
   capScale: 'Échelle de l’axe',
@@ -133,7 +133,7 @@ TX.fr = {
   expCsvAll: 'Toutes les données (CSV)',
   expJsonAll: 'Toutes les données (JSON)',
   hExp: 'Exporter toutes les données',
-  expIntro: 'Téléchargez l’ensemble des données présentées sur ce site dans un seul fichier : évolution (14 régions × 12 types de données, de 1914 à 2050), congrégations, r/exjw et dons par région. Les projections utilisent le scénario actuellement choisi dans l’onglet Évolution (« {s} »).',
+  expIntro: 'Téléchargez l’ensemble des données présentées sur ce site dans un seul fichier : évolution (14 régions × 12 types de données, de 1914 à 2050), modèle contre réalité, congrégations, r/exjw et dons par région. Les projections utilisent le scénario actuellement choisi dans l’onglet Évolution (« {s} »).',
   expBtnCsv: 'Tout télécharger (CSV)',
   expBtnJson: 'Tout télécharger (JSON)',
   expContents: 'Contenu du fichier',
@@ -144,8 +144,29 @@ TX.fr = {
   expDsDn: 'Dons par région (2025, 2035, 2050)',
   expFormat: 'Format, colonnes et statuts',
   expCols: 'Le <b>CSV</b> est en UTF-8, séparé par des virgules, avec le point comme séparateur décimal (dans Excel en français : Données → À partir d’un fichier texte/CSV). Colonnes : <code>dataset</code>, <code>region_id</code>, <code>region</code>, <code>indicator_id</code>, <code>indicator</code>, <code>unit</code>, <code>year</code>, <code>value</code>, <code>status</code>, <code>low</code>, <code>high</code>, <code>smoothed</code>. Les noms (<code>region</code>, <code>indicator</code>) suivent la langue de la page ; les identifiants et les unités sont stables et en anglais. <code>low</code> et <code>high</code> donnent la fourchette (± 1 point de croissance annuelle) des années projetées. Le <b>JSON</b> contient les mêmes données groupées par série, avec les métadonnées. Unités : <code>people_peak</code> = pic annuel de proclamateurs (le chiffre annoncé chaque année, et non la moyenne mensuelle) ; <code>people_per_year</code> = personnes dans l’année ; <code>hours_per_year</code> = heures dans l’année.',
-  expStatus: '<b>Statuts</b> : <code>official</code> = rapport annuel officiel ; <code>derived</code> = calculé exactement à partir de données officielles ; <code>estimate</code> = estimation ou répartition par le modèle ; <code>observed</code> = relevé public daté ; <code>interpolated</code> = interpolation entre relevés ; <code>projection</code> = projection du modèle, 2026-2050. Les valeurs « estimate » et « projection » ne sont pas des chiffres officiels.',
+  expStatus: '<b>Statuts</b> : <code>official</code> = rapport annuel officiel ; <code>provisional</code> = chiffre annoncé pour la dernière année de service, rapport détaillé pas encore publié ; <code>derived</code> = calculé exactement à partir de données officielles ; <code>estimate</code> = estimation ou répartition par le modèle ; <code>observed</code> = relevé public daté ; <code>interpolated</code> = interpolation entre relevés ; <code>projection</code> = projection du modèle, 2026-2050. Les valeurs « estimate » et « projection » ne sont pas des chiffres officiels.',
   expSrc: 'Les sources, les méthodes et les limites sont détaillées dans l’onglet Sources. En cas de réutilisation, indiquez la source et le statut des valeurs.',
+  tabCk: 'Modèle vs réel',
+  hCk: 'Modèle contre réalité : ce que le modèle annonçait pour 2026',
+  ckIntro: 'Le modèle a été calé sur les données officielles jusqu’en 2025 et n’est jamais recalé ensuite : ses valeurs 2026 sont donc de vraies prévisions, que l’on peut confronter aux chiffres publiés. Le graphique montre le réel (bleu), la projection du modèle avec sa fourchette (orange) et le chiffre réel publié depuis (losange rouge). L’intensité du scénario n’influence pas la première année simulée (2026) ; elle pèsera sur les années suivantes.',
+  ckProv: '<b>Chiffres 2026 provisoires.</b> Ils viennent de la Mise à jour du Collège central n° 7 (13 novembre 2026) : proclamateurs et études bibliques en moyenne mensuelle, baptêmes et assistance au Mémorial en total annuel. Le rapport détaillé (pic de proclamateurs, congrégations, pionniers, pays) n’est pas encore publié : ces valeurs sont à confirmer à sa parution. Les chiffres ont été relevés dans une analyse tierce qui cite cette mise à jour (la vidéo elle-même n’est pas transcrite) ; leurs variations annuelles recoupent les totaux officiels de 2025.',
+  ckCap: 'Donnée affichée',
+  ckInd: { avg: 'Proclamateurs (moyenne mensuelle)', bap: 'Baptêmes', stu: 'Études bibliques (moyenne mensuelle)', mem: 'Assistance au Mémorial' },
+  ckOff: 'Réel officiel',
+  ckModel: 'Projection du modèle',
+  ckReal: 'Réel publié (2026 : provisoire)',
+  legReal: 'Valeur réelle publiée après 2025 (provisoire)',
+  ckTh: ['Donnée', 'Réel', 'Modèle', 'Fourchette du modèle', 'Écart (réel − modèle)', 'Verdict'],
+  ckV: { in: 'Dans la fourchette', above: 'Au-dessus du modèle', below: 'Sous le modèle' },
+  ckNoRange: '± 3 % (pas de fourchette)',
+  ckGapTitle: 'Écart du réel par rapport au modèle en {y} (%)',
+  ckGapTip: 'Écart : {p}',
+  ckSum: 'En {y}, {k} donnée(s) sur {n} se situent dans la fourchette du modèle ; écart absolu moyen : {m} %.',
+  ckFoot: '* Chiffre provisoire. Fourchette du modèle : ± 1 point de croissance annuelle ; pour les baptêmes et les études, le premier pas du modèle n’en dépend pas, on retient donc une tolérance de ± 3 %. On compare des moyennes : moyenne = 0,983 × pic simulé (convention interne du modèle). Valeurs du modèle arrondies au millier.',
+  ckRead: 'Lecture (2026) : les proclamateurs sont proches de la prévision, mais les baptêmes et les études bibliques sont nettement plus bas. Une explication plausible, à tester : le modèle suppose que les taux de baptême de 2025 persistent, or 2025 était l’année de baptêmes la plus haute depuis 1999 ; un retour vers la tendance antérieure fait apparaître l’écart. Le modèle n’est pas modifié pour l’absorber.',
+  kpiAvgY: 'Proclamateurs en {y} (moyenne, provisoire)',
+  kpiBapY: 'Baptêmes en {y} (provisoire)',
+  expDsCk: 'Modèle vs réalité : valeurs réelles et du modèle',
   names: {
     world: ['Monde', 'Monde'],
     af: ['Afrique', 'Afrique'],
@@ -190,7 +211,8 @@ TX.fr = {
     'Covid : fin du porte-à-porte, réunions en ligne ; baptêmes au plus bas en 2021-22',
     'Guerre en Ukraine',
     'Fin de la déclaration des heures par les proclamateurs (assemblée annuelle d’octobre 2023)',
-    'Rebond : +2,4 % puis +2,5 % (record depuis 2010)'
+    'Rebond : +2,4 % puis +2,5 % (record depuis 2010)',
+    'Baptêmes en recul de 12,8 % par rapport au sommet de 2025, proclamateurs +1,2 % (chiffres provisoires)'
   ],
   rxMilestones: [
     '30 oct. 2012 · 1 K (début du suivi RedditMetrics)',
@@ -204,5 +226,5 @@ TX.fr = {
     '≈ sept.-oct. 2026 (date supposée) · 130 K, +14,7 % sur un an'
   ],
   rxUnit: 'abonnés',
-  note: 'Pointillé = extrapolation 2026-2050 du modèle à l’intensité choisie (ce n’est pas une prévision officielle). La fourchette bas / haut ajoute ou retire un point de croissance par an. Unité : milliers de proclamateurs, de personnes par an (baptêmes, décès, sorties) ou d’études par mois ; pour le Mémorial, de personnes présentes dans l’année. Proclamateurs, baptêmes, études et assistance au Mémorial : séries annuelles officielles pour le monde (1962-2025) et rapport par pays pour 2025 ; avant 2025, la répartition régionale est un modèle (valeurs régionales approximatives à ± 10-15 %). Décès, exclusions, abandons et part interne : estimations ; les valeurs négatives des abandons signalent des réactivations nettes. Europe : hors Russie et Biélorussie, non détaillées dans le rapport. Heures de prédication : totaux officiels jusqu’en 2023 (dernière année publiée) ; 2024 et après estimés, car les proclamateurs ne déclarent plus leurs heures ; heures par baptême = heures ÷ baptêmes, affichées en milliers d’heures (6,4 = 6 400 heures).'
+  note: 'Pointillé = extrapolation 2026-2050 du modèle à l’intensité choisie (ce n’est pas une prévision officielle). La fourchette bas / haut ajoute ou retire un point de croissance par an. Unité : milliers de proclamateurs, de personnes par an (baptêmes, décès, sorties) ou d’études par mois ; pour le Mémorial, de personnes présentes dans l’année. Proclamateurs, baptêmes, études et assistance au Mémorial : séries annuelles officielles pour le monde (1962-2025) et rapport par pays pour 2025 ; avant 2025, la répartition régionale est un modèle (valeurs régionales approximatives à ± 10-15 %). Décès, exclusions, abandons et part interne : estimations ; les valeurs négatives des abandons signalent des réactivations nettes. Europe : hors Russie et Biélorussie, non détaillées dans le rapport. Heures de prédication : totaux officiels jusqu’en 2023 (dernière année publiée) ; 2024 et après estimés, car les proclamateurs ne déclarent plus leurs heures ; heures par baptême = heures ÷ baptêmes, affichées en milliers d’heures (6,4 = 6 400 heures). Losanges : valeurs réelles publiées pour 2026 (provisoires, monde ; non lissées).'
 };

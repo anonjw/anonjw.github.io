@@ -289,7 +289,7 @@ input[type=range] {
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin: 8px 0 14px;
 }
@@ -432,6 +432,12 @@ details.fold > summary {
     padding: 9px 4px;
     font-size: 12px;
   }
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .kpi {
     padding: 10px;
   }
@@ -515,4 +521,14 @@ details.fold > summary {
   background: var(--surface-1);
   border-radius: 4px;
   padding: 0 4px;
+}
+
+/* ---------- Onglet Modèle vs réalité (version 11) ---------- */
+
+.tabpanel .doc table {
+  min-width: 560px;
+}
+
+#cksum p {
+  margin: 0;
 }
